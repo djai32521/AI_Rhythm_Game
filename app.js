@@ -241,7 +241,7 @@ function miss(n, tail) {
 }
 function totals() {
   const n = G.notes.length || 1, c = G.cnt;
-  const acc = ((c.P * 100 + c.G * 70 + c.OK * 30) / (n * 100)) * 100;
+  const judged = c.P + c.G + c.OK + c.M, acc = judged ? ((c.P * 100 + c.G * 70 + c.OK * 30) / (judged * 100)) * 100 : 100;
   const score = Math.round(((c.P * 1000 + c.G * 700 + c.OK * 300) / (n * 1000)) * 900000 + (G.maxCombo / n) * 100000);
   return { acc, score };
 }
